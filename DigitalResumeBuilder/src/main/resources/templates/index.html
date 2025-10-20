@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Resume Builder</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <style>
+    /* Page-specific enhancements */
+    body {
+      background: linear-gradient(135deg, #001f3f, #0074D9), url('../images/bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .header-title {
+      text-align: center;
+      font-size: 2.4rem;
+      letter-spacing: 1px;
+      color: #66ccff;
+      text-shadow: 0 0 15px rgba(102,204,255,0.5);
+      margin-bottom: 20px;
+    }
+    .top-btn {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+    .top-btn .btn {
+      font-size: 1rem;
+      padding: 12px 20px;
+      border-radius: 10px;
+    }
+    table {
+      margin-top: 20px;
+    }
+    th {
+      background-color: rgba(0, 51, 102, 0.6);
+    }
+    .no-data {
+      text-align: center;
+      color: #b0e0ff;
+      font-style: italic;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1 class="header-title">Digital Resume Builder</h1>
+
+    <div class="top-btn">
+      <a class="btn" th:href="@{/add-resume}">+ Add New Resume</a>
+    </div>
+
+    <h2>Saved Resumes</h2>
+
+    <!-- If no resumes -->
+    <div th:if="${resumes.isEmpty()}" class="no-data">
+      <p>No resumes saved yet.</p>
+    </div>
+
+    <!-- If resumes exist -->
+    <table th:if="${!resumes.isEmpty()}">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="r : ${resumes}">
+          <td th:text="${r.name}">Name</td>
+          <td th:text="${r.email}">Email</td>
+          <td th:text="${r.phone}">Phone</td>
+          <td>
+            <a class="btn small" th:href="@{|/view/${r.id}|}">View</a>
+            <a class="btn small" th:href="@{|/edit/${r.id}|}">Edit</a>
+            <a class="btn small" th:href="@{|/download/${r.id}|}">Download</a>
+            <a class="btn small danger" 
+               th:href="@{|/delete/${r.id}|}" 
+               onclick="return confirm('Delete this resume?');">Delete</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
